@@ -1,0 +1,309 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: "Playfair Display", serif;
+}
+
+body {
+  width: 100vw;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: #0e0e0e radial-gradient(ellipse at top, #1a1a1a 0%, #0e0e0e 60%);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body .container-grid {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(5px, 3vw, 20px);
+}
+body .container-grid .title-game {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+body .container-grid .game-wrapper {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+}
+@media (max-width: 991px) {
+  body .container-grid .game-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+body .container-grid .game-wrapper .game-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+body .container-grid .game-wrapper .game-info .score-box {
+  border-radius: 5px;
+  border: 3px solid #fff;
+  padding: 12px;
+  text-align: left;
+}
+body .container-grid .game-wrapper .game-info .score-box .score-line {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+body .container-grid .game-wrapper .game-info .score-box .score-line:first-child {
+  margin-top: 0;
+}
+body .container-grid .game-wrapper .game-info .score-box .small {
+  font-size: 0.75rem;
+  opacity: 0.9;
+  margin-top: 12px;
+}
+body .container-grid .game-wrapper .game-info .suit-select {
+  border-radius: 5px;
+  border: 3px solid #fff;
+  padding: 12px;
+}
+body .container-grid .game-wrapper .game-info .suit-select p {
+  text-align: center;
+  margin-bottom: 10px;
+}
+body .container-grid .game-wrapper .game-info .suit-select .suit-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+body .container-grid .game-wrapper .game-info .suit-select .suit-buttons .suit-btn {
+  background: none;
+  border: none;
+  outline: none;
+  padding: 10px 0;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+body .container-grid .game-wrapper .game-info .suit-select .suit-buttons .suit-btn.hearts, body .container-grid .game-wrapper .game-info .suit-select .suit-buttons .suit-btn.diamonds {
+  color: #ff4d4d;
+}
+body .container-grid .game-wrapper .game-info .suit-select .suit-buttons .suit-btn.clubs, body .container-grid .game-wrapper .game-info .suit-select .suit-buttons .suit-btn.spades {
+  color: #d6f2ff;
+}
+body .container-grid .game-wrapper .game-info .suit-select .suit-buttons .suit-btn.no-choosen {
+  color: rgba(255, 255, 255, 0.5019607843) !important;
+}
+body .container-grid .game-wrapper .game-info .suit-select .suit-buttons .suit-btn.choosen {
+  color: goldenrod !important;
+}
+body .container-grid .game-wrapper .game-info .suit-select .player-suit {
+  display: none;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  text-align: center;
+  opacity: 0.9;
+}
+body .container-grid .game-wrapper .game-info .suit-select .player-suit span {
+  font-size: 2rem;
+  margin-top: 1rem;
+  display: block;
+  min-height: 40px;
+}
+body .container-grid .game-wrapper .game-info .suit-select .player-suit #player-suit-label.hearts,
+body .container-grid .game-wrapper .game-info .suit-select .player-suit #player-suit-label.diamonds {
+  color: #ff4d4d;
+}
+body .container-grid .game-wrapper .game-info .suit-select .player-suit #player-suit-label.spades,
+body .container-grid .game-wrapper .game-info .suit-select .player-suit #player-suit-label.clubs {
+  color: #d6f2ff;
+}
+body .container-grid .game-wrapper .game-info .controls {
+  display: flex;
+  gap: 10px;
+}
+body .container-grid .game-wrapper .game-info .controls button {
+  border-radius: 5px;
+  flex: 1;
+  background: #1f1f1f;
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 10px 8px;
+  cursor: pointer;
+}
+body .container-grid .game-wrapper .game-info .controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+body .container-grid .game-wrapper .game-info .controls button:hover:not(:disabled) {
+  background: #2a2a2a;
+}
+body .container-grid .game-wrapper .game-table {
+  border-radius: 5px;
+  border: 3px solid #fff;
+  padding: 16px;
+}
+body .container-grid .game-wrapper .game-table .arena {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  gap: 16px;
+}
+body .container-grid .game-wrapper .game-table .arena .top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 20px;
+  max-width: 350px;
+  margin: 1rem auto 0;
+}
+body .container-grid .game-wrapper .game-table .arena .top-row .slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+body .container-grid .game-wrapper .game-table .arena .top-row .slot .slot-label {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+body .container-grid .game-wrapper .game-table .arena .top-row .slot .played {
+  min-height: 130px;
+  display: grid;
+  place-items: center;
+}
+body .container-grid .game-wrapper .game-table .arena .top-row .slot #next-card {
+  color: black;
+}
+body .container-grid .game-wrapper .game-table .arena .top-row .slot #next-card .face.back:after {
+  content: "?";
+  font-size: 2rem;
+  color: #111;
+}
+body .container-grid .game-wrapper .game-table .arena .result {
+  text-align: center;
+  min-height: 24px;
+  font-size: 0.85rem;
+}
+body .container-grid .game-wrapper .game-table .arena .history-box,
+body .container-grid .game-wrapper .game-table .arena .remaining-box {
+  margin-top: 20px;
+  text-align: center;
+}
+body .container-grid .game-wrapper .game-table .arena .history-box h3,
+body .container-grid .game-wrapper .game-table .arena .remaining-box h3 {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  text-align: center;
+}
+body .container-grid .game-wrapper .game-table .arena .history-box .cards,
+body .container-grid .game-wrapper .game-table .arena .remaining-box .cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  max-width: 350px;
+  margin: 1rem auto;
+}
+body .container-grid .game-wrapper .game-table .arena .history-box .cards .card,
+body .container-grid .game-wrapper .game-table .arena .remaining-box .cards .card {
+  transform: rotate(0deg) !important;
+  width: 50px;
+  height: 70px;
+}
+body .container-grid .game-wrapper .game-table .arena .history-box .cards .card .card-inner,
+body .container-grid .game-wrapper .game-table .arena .remaining-box .cards .card .card-inner {
+  transform: rotateY(180deg);
+}
+body .container-grid .game-wrapper .game-table .arena .history-box .cards .card .rank,
+body .container-grid .game-wrapper .game-table .arena .remaining-box .cards .card .rank {
+  font-size: 0.7rem;
+}
+body .container-grid .game-wrapper .game-table .arena .history-box .cards .card .suit,
+body .container-grid .game-wrapper .game-table .arena .remaining-box .cards .card .suit {
+  font-size: 0.6rem;
+}
+body .container-grid .game-wrapper .game-table .arena .guess-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+body .container-grid .game-wrapper .game-table .arena .guess-controls button {
+  border-radius: 5px;
+  min-width: 120px;
+  background: #1f1f1f;
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 10px 8px;
+  cursor: pointer;
+}
+body .container-grid .game-wrapper .game-table .arena .guess-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+body .container-grid .game-wrapper .game-table .arena .guess-controls button:hover:not(:disabled) {
+  background: #2a2a2a;
+}
+body .container-grid .game-wrapper .game-table .card {
+  width: 90px;
+  height: 130px;
+  perspective: 800px;
+}
+body .container-grid .game-wrapper .game-table .card .card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+body .container-grid .game-wrapper .game-table .card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+body .container-grid .game-wrapper .game-table .card .face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+}
+body .container-grid .game-wrapper .game-table .card .back {
+  background: linear-gradient(135deg, rgb(51, 38, 0) 0%, rgb(130, 98, 15) 12%, rgb(218, 165, 32) 25%, rgb(130, 98, 15) 37%, rgb(218, 165, 32) 50%, rgb(130, 98, 15) 62%, rgb(218, 165, 32) 75%, rgb(130, 98, 15) 88%, rgb(51, 38, 0) 100%);
+}
+body .container-grid .game-wrapper .game-table .card .front {
+  transform: rotateY(180deg);
+  background: #111;
+  color: goldenrod;
+  display: grid;
+  place-items: center;
+  border: 2px solid silver;
+}
+body .container-grid .game-wrapper .game-table .card .front .content {
+  display: grid;
+  gap: 6px;
+  place-items: center;
+}
+body .container-grid .game-wrapper .game-table .card .front .content .rank {
+  font-size: 1rem;
+}
+body .container-grid .game-wrapper .game-table .card .front .content .suit {
+  font-size: 0.9rem;
+  position: absolute;
+}
+body .container-grid .game-wrapper .game-table .card .front .content .suit.top-left {
+  top: 5px;
+  left: 7px;
+}
+body .container-grid .game-wrapper .game-table .card .front .content .suit.top-right {
+  top: 5px;
+  right: 7px;
+}
+body .container-grid .game-wrapper .game-table .card .front .content .suit.bottom-left {
+  bottom: 5px;
+  left: 7px;
+}
+body .container-grid .game-wrapper .game-table .card .front .content .suit.bottom-right {
+  bottom: 5px;
+  right: 7px;
+}
+
+/*# sourceMappingURL=styles.css.map */

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Greater or Lesser</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="./styles/styles.css" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  </head>
+
+  <body>
+    <div class="container-grid">
+      <h1 class="title-game">Greater or Lesser</h1>
+
+      <div class="game-wrapper">
+        <!-- Panel lateral -->
+        <aside class="game-info">
+          <div class="score-box">
+            <!--<p>Marcador</p>-->
+            <div class="score-line">
+              <span>Points:</span> <span id="score">0</span>
+            </div>
+            <div class="score-line">
+              <span>Streak:</span> <span id="streak">0</span>
+            </div>
+            <div class="score-line">
+              <span>Lives:</span> <span id="lives">3</span>
+            </div>
+            <div class="score-line small">
+              <span>Remain:</span>
+              <span id="cards-left">—</span>
+            </div>
+          </div>
+
+          <div class="suit-select">
+            <p>Choose your deck</p>
+            <div class="suit-buttons">
+              <button class="suit-btn hearts" data-suit="hearts">♥</button>
+              <button class="suit-btn spades" data-suit="spades">♠</button>
+              <button class="suit-btn clubs" data-suit="clubs">♣</button>
+              <button class="suit-btn diamonds" data-suit="diamonds">♦</button>
+            </div>
+            <p class="player-suit">
+              Your deck: <br><span id="player-suit-label"></span>
+            </p>
+          </div>
+
+          <div class="controls">
+            <button id="btn-new-round" disabled>New round</button>
+            <button id="btn-change-suit">Change deck</button>
+          </div>
+        </aside>
+
+        <!-- Mesa -->
+        <main class="game-table">
+          <div class="arena">
+            <div class="top-row">
+              <div class="slot">
+                <div class="slot-label">Current</div>
+                <div id="current-card" class="played"></div>
+              </div>
+              <div class="slot">
+                <div class="slot-label next">Next</div>
+                <div id="next-card" class="played"></div>
+              </div>
+            </div>
+
+            <!--<div id="result" class="result"></div>-->
+
+            <!--<div class="history-box">
+              <h3>Histórico de cartas</h3>
+              <div id="history" class="cards"></div>
+            </div>-->
+
+            <div class="remaining-box">
+              <h3>Remaining cards</h3>
+              <div id="remaining" class="cards"></div>
+            </div>
+
+            <div class="guess-controls">
+              <button id="btn-lower" disabled>Lesser</button>
+              <button id="btn-higher" disabled>Greater</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script type="module" src="./scripts/main.js"></script>
+  </body>
+</html>

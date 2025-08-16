@@ -1,0 +1,365 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: "Playfair Display", serif;
+}
+
+body {
+  width: 100vw;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: #0e0e0e radial-gradient(ellipse at top, #1a1a1a 0%, #0e0e0e 60%);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .container-grid {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(5px, 3vw, 20px);
+
+    .title-game {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    .game-wrapper {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+
+      @media (max-width: 991px) {
+        grid-template-columns: 1fr;
+      }
+
+      .game-info {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        .score-box {
+          border-radius: 5px;
+          border: 3px solid #fff;
+          padding: 12px;
+          text-align: left;
+          .score-line {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+
+            &:first-child {
+              margin-top: 0;
+            }
+          }
+          .small {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            margin-top: 12px;
+          }
+        }
+
+        .suit-select {
+          border-radius: 5px;
+          border: 3px solid #fff;
+          padding: 12px;
+          //background-color: #ffffff80;
+          p {
+            text-align: center;
+            margin-bottom: 10px;
+          }
+          .suit-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            .suit-btn {
+              background: none;
+              border: none;
+              outline: none;
+              padding: 10px 0;
+              font-size: 2rem;
+              cursor: pointer;
+              transition: transform 0.08s ease;
+              &:hover {
+                //background: rgba(255, 255, 255, 0.08);
+              }
+              &:active {
+                //transform: translateY(2px);
+              }
+
+              &.hearts,
+              &.diamonds {
+                color: #ff4d4d;
+              }
+              &.clubs,
+              &.spades {
+                color: #d6f2ff;
+              }
+
+              &.no-choosen {
+                color: #ffffff80 !important;
+              }
+              &.choosen {
+                color: goldenrod !important;
+              }
+            }
+          }
+          .player-suit {
+            display: none;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            text-align: center;
+            opacity: 0.9;
+            span {
+              font-size: 2rem;
+              margin-top: 1rem;
+              display: block;
+              min-height: 40px;
+            }
+            #player-suit-label.hearts,
+            #player-suit-label.diamonds {
+              color: #ff4d4d;
+            }
+            #player-suit-label.spades,
+            #player-suit-label.clubs {
+              color: #d6f2ff;
+            }
+          }
+        }
+
+        .controls {
+          display: flex;
+          gap: 10px;
+          button {
+            border-radius: 5px;
+            flex: 1;
+            background: #1f1f1f;
+            color: #fff;
+            border: 2px solid #fff;
+            padding: 10px 8px;
+            cursor: pointer;
+            &:disabled {
+              opacity: 0.5;
+              cursor: not-allowed;
+            }
+            &:hover:not(:disabled) {
+              background: #2a2a2a;
+            }
+          }
+        }
+      }
+
+      .game-table {
+        border-radius: 5px;
+        border: 3px solid #fff;
+        padding: 16px;
+
+        .arena {
+          display: grid;
+          grid-template-rows: auto auto auto;
+          gap: 16px;
+
+          .top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 20px;
+            max-width: 350px;
+            margin: 1rem auto 0;
+
+            .slot {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 8px;
+              .slot-label {
+                font-size: 0.75rem;
+                opacity: 0.9;
+              }
+              .played {
+                min-height: 130px;
+                display: grid;
+                place-items: center;
+              }
+              #next-card {
+                color: black;
+                .face {
+                  &.back {
+                    &:after {
+                      content: "?";
+                      font-size: 2rem;
+                      color: #111;
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          .result {
+            text-align: center;
+            min-height: 24px;
+            font-size: 0.85rem;
+          }
+
+          .history-box,
+          .remaining-box {
+            margin-top: 20px;
+            text-align: center;
+
+            h3 {
+              margin-bottom: 10px;
+              font-size: 1rem;
+              text-align: center;
+            }
+
+            .cards {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              justify-content: space-between;
+              max-width: 350px;
+              margin: 1rem auto;
+
+              .card {
+                transform: rotate(0deg) !important; // que no se deforme
+                width: 50px;
+                height: 70px;
+
+                .card-inner {
+                  transform: rotateY(180deg); // siempre boca arriba
+                }
+
+                .rank {
+                  font-size: 0.7rem;
+                }
+
+                .suit {
+                  font-size: 0.6rem;
+                }
+              }
+            }
+          }
+
+          .guess-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            button {
+              border-radius: 5px;
+              min-width: 120px;
+              background: #1f1f1f;
+              color: #fff;
+              border: 2px solid #fff;
+              padding: 10px 8px;
+              cursor: pointer;
+              &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+              }
+              &:hover:not(:disabled) {
+                background: #2a2a2a;
+              }
+            }
+          }
+        }
+
+        // Cartas y flip
+        .card {
+          width: 90px;
+          height: 130px;
+          perspective: 800px;
+
+          .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+          }
+
+          &.flipped .card-inner {
+            transform: rotateY(180deg);
+          }
+
+          .face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 5px;
+            //border: 3px solid #fff;
+            display: grid;
+            place-items: center;
+          }
+
+          .back {
+            background: linear-gradient(
+              135deg,
+              rgba(51, 38, 0, 1) 0%,
+              rgba(130, 98, 15, 1) 12%,
+              rgba(218, 165, 32, 1) 25%,
+              rgba(130, 98, 15, 1) 37%,
+              rgba(218, 165, 32, 1) 50%,
+              rgba(130, 98, 15, 1) 62%,
+              rgba(218, 165, 32, 1) 75%,
+              rgba(130, 98, 15, 1) 88%,
+              rgba(51, 38, 0, 1) 100%
+            );
+          }
+
+          .front {
+            transform: rotateY(180deg);
+            background: #111;
+            color: goldenrod;
+            display: grid;
+            place-items: center;
+            border: 2px solid silver;
+            .content {
+              display: grid;
+              gap: 6px;
+              place-items: center;
+              .rank {
+                font-size: 1rem;
+              }
+              .suit {
+                font-size: 0.9rem;
+                position: absolute;
+
+                &.top-left {
+                  top: 5px;
+                  left: 7px;
+                }
+                &.top-right {
+                  top: 5px;
+                  right: 7px;
+                }
+                &.bottom-left {
+                  bottom: 5px;
+                  left: 7px;
+                }
+                &.bottom-right {
+                  bottom: 5px;
+                  right: 7px;
+                }
+              }
+            }
+          }
+
+          &.hearts .front,
+          &.diamonds .front {
+            //color: #ff4d4d;
+          }
+          &.spades .front,
+          &.clubs .front {
+            //color: #d6f2ff;
+          }
+        }
+      }
+    }
+  }
+}
